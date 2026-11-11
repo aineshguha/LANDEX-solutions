@@ -1,0 +1,34 @@
+{
+  "application": "Landex Autonomous Solutions \u2014 ATCR 1",
+  "environment": "local static preview with read-only production verification",
+  "fixMode": true,
+  "authorization": "User requested QA of the website created in this chat; existing website implementation authorization covers small corrective fixes and publication.",
+  "allowedTargets": [
+    "http://127.0.0.1:4173",
+    "https://landex-atcr-one.lushhoneydew4.chatgpt.site",
+    "http://127.0.0.1:4174"
+  ],
+  "production": {
+    "enabled": true,
+    "methods": [
+      "GET",
+      "HEAD"
+    ],
+    "readOnly": true
+  },
+  "durationMinutes": 45,
+  "allowTestDataCreation": false,
+  "allowDestructiveActions": false,
+  "allowUploads": false,
+  "allowExternalMessages": false,
+  "allowPayments": false,
+  "credentialEnvironmentVariables": [],
+  "excludedFeatures": [
+    "Onshape editing or sharing",
+    "third-party account actions",
+    "other localhost servers",
+    "hosting access changes",
+    "stress or load tests"
+  ],
+  "referenceDownloads": "Read-only official documentation and license texts allowed; they are not attack targets."
+}
