@@ -9,7 +9,6 @@
   "groups": [
     {
       "id": "battery-input",
-      "parts": 5,
       "side": "top",
       "marker": [
         -0.06132,
@@ -25,7 +24,6 @@
     },
     {
       "id": "fuses",
-      "parts": 12,
       "side": "top",
       "marker": [
         0.0235,
@@ -40,72 +38,7 @@
       "radius": 0.08922
     },
     {
-      "id": "motor-bridges",
-      "parts": 24,
-      "side": "top",
-      "marker": [
-        0.0255,
-        0.00102,
-        -0.0246
-      ],
-      "target": [
-        0.02093,
-        0.00051,
-        -0.02418
-      ],
-      "radius": 0.04574
-    },
-    {
-      "id": "compact-drivers",
-      "parts": 4,
-      "side": "top",
-      "marker": [
-        0.0297,
-        0.0012,
-        0.04
-      ],
-      "target": [
-        0.0182,
-        0.0006,
-        0.04
-      ],
-      "radius": 0.03714
-    },
-    {
-      "id": "bulk-capacitors",
-      "parts": 14,
-      "side": "top",
-      "marker": [
-        0.003,
-        0.01005,
-        -0.042
-      ],
-      "target": [
-        0.00566,
-        0.01071,
-        -0.0005
-      ],
-      "radius": 0.08554
-    },
-    {
-      "id": "output-terminals",
-      "parts": 17,
-      "side": "top",
-      "marker": [
-        0.0613,
-        0.0099,
-        0.0118
-      ],
-      "target": [
-        0.00799,
-        0.0032,
-        0.00031
-      ],
-      "radius": 0.10475
-    },
-    {
       "id": "regulators",
-      "parts": 6,
       "side": "top",
       "marker": [
         0.0725,
@@ -120,8 +53,97 @@
       "radius": 0.07489
     },
     {
-      "id": "control-ics",
-      "parts": 6,
+      "id": "controllers",
+      "side": "top",
+      "marker": [
+        -0.05924,
+        0.0003,
+        -0.02826
+      ],
+      "target": [
+        -0.05924,
+        0.0003,
+        -0.00951
+      ],
+      "radius": 0.04402
+    },
+    {
+      "id": "hd-motor-channels",
+      "side": "top",
+      "marker": [
+        0.0255,
+        0.00102,
+        -0.0323
+      ],
+      "target": [
+        0.02025,
+        0.00502,
+        -0.02983
+      ],
+      "radius": 0.04806
+    },
+    {
+      "id": "core-motor-channels",
+      "side": "top",
+      "marker": [
+        0.0297,
+        0.0012,
+        0.04
+      ],
+      "target": [
+        0.02443,
+        0.00502,
+        0.04098
+      ],
+      "radius": 0.04343
+    },
+    {
+      "id": "encoders",
+      "side": "top",
+      "marker": [
+        -0.01449,
+        0.0003,
+        0.00924
+      ],
+      "target": [
+        -0.01684,
+        0.0003,
+        0.03199
+      ],
+      "radius": 0.07686
+    },
+    {
+      "id": "output-terminals",
+      "side": "top",
+      "marker": [
+        0.0613,
+        0.0099,
+        0.0118
+      ],
+      "target": [
+        0.01374,
+        0.0032,
+        0.00031
+      ],
+      "radius": 0.1004
+    },
+    {
+      "id": "servo-ports",
+      "side": "top",
+      "marker": [
+        0.072,
+        0.0085,
+        -0.0345
+      ],
+      "target": [
+        0.05527,
+        0.00275,
+        -0.02227
+      ],
+      "radius": 0.04978
+    },
+    {
+      "id": "control-chips",
       "side": "bottom",
       "marker": [
         -0.0599,
@@ -129,15 +151,44 @@
         0.0095
       ],
       "target": [
-        -0.05953,
+        -0.06088,
         -0.00303,
-        -0.0095
+        0.01043
       ],
-      "radius": 0.03219
+      "radius": 0.04957
     },
     {
-      "id": "signal-headers",
-      "parts": 17,
+      "id": "safety",
+      "side": "top",
+      "marker": [
+        -0.07227,
+        0.0012,
+        0.04564
+      ],
+      "target": [
+        -0.06784,
+        0.0032,
+        0.04652
+      ],
+      "radius": 0.0215
+    },
+    {
+      "id": "links",
+      "side": "top",
+      "marker": [
+        -0.06574,
+        0.0003,
+        0.02424
+      ],
+      "target": [
+        -0.04359,
+        0.00106,
+        0.02108
+      ],
+      "radius": 0.04779
+    },
+    {
+      "id": "expansion",
       "side": "top",
       "marker": [
         0.00551,
@@ -145,27 +196,11 @@
         0.013
       ],
       "target": [
-        0.01475,
+        0.00423,
         0.0028,
-        -0.01841
+        0.01739
       ],
-      "radius": 0.08314
-    },
-    {
-      "id": "usb-expansion",
-      "parts": 2,
-      "side": "top",
-      "marker": [
-        -0.0868,
-        0.00311,
-        0.0272
-      ],
-      "target": [
-        -0.0336,
-        0.00106,
-        0.02085
-      ],
-      "radius": 0.05762
+      "radius": 0.06099
     }
   ]
 }

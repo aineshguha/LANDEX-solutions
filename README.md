@@ -15,7 +15,7 @@ The viewer uses a local assembly export. For the neutral reference, export the c
 - Park photo: Samu Silva / Unsplash, https://unsplash.com/photos/empty-road-surrounded-by-green-grass-and-trees-YMhyTxTIp08
 - Fonts: Barlow Condensed and DM Sans, Google Fonts (SIL Open Font License).
 - Interactive viewer: @google/model-viewer 4.1.0, Google (Apache-2.0), self-hosted from its official npm distribution.
-- Control board: Mango Control Hub Rev F, exported from EasyEDA Pro as STEP on 30 November 2026 and converted with scripts/build-control-board.py.
+- Control board: Mango Control Hub Rev F, exported from EasyEDA Pro as STEP and Gerber on 30 November 2026 and converted with scripts/render-board-textures.py and scripts/build-control-board.py.
 - Brand mark: custom SVG created for this site.
 
 ## Design
@@ -49,20 +49,22 @@ python3 scripts/build-cad-models.py assembly.glb path/to/assembly.urdf dist/asse
 The arm controls use the assembly's revolute joint axes and pivots. The website uses demonstration angle ranges and a grouped wheel control. The Onshape link opens the editable source assembly. The CAD reference retains the SO_ARM_100 name, and the selected project hardware is SO-101.
 
 ## Electronics (Mango Control Hub)
-The #electrical section shows the control board as a 3D model with a numbered list of component groups. Selecting a number highlights that group on the board and moves the camera to it.
+The #electrical section shows the control board as a 3D model with a numbered list of component groups. Selecting a number, a marker on the board, or a part highlights that group and moves the camera to it.
 
-- Copy: edit the list items in the #electrical section of dist/index.html. Each `<li data-part="...">` must keep its `data-part` id, which links it to the model.
-- Draft markers: descriptions inferred from the board model carry a `<span class="draft-chip">To confirm</span>`. Remove a chip once the designer confirms the text, and remove the `.draft-note` paragraph when none are left.
+- Copy: edit the list items in the #electrical section of dist/index.html. Each `<li data-part="...">` must keep its `data-part` id, which links it to the model. The descriptions follow the Rev F schematic.
 - Behaviour and styles: dist/electrical.js and dist/electrical.css.
 
-Regenerate the model after a board revision. Export the board from EasyEDA Pro as STEP, then:
+Regenerate the model after a board revision. From EasyEDA Pro export the board as STEP (3D model) and as Gerber (fabrication files), then:
 
 ```sh
-pip install cascadio numpy
-python3 scripts/build-control-board.py Mango_Control_Hub.step dist/assets
+pip install cascadio numpy gerbonara pillow
+python3 scripts/render-board-textures.py Gerber_PCB.zip board-textures
+python3 scripts/build-control-board.py Mango_Control_Hub.step dist/assets --textures board-textures
 ```
 
-This writes dist/assets/mango-control-board.glb and control-board.json. The component groups are the `GROUPS` table at the top of the script, keyed by designator (U1, CN3, F7). The script stops with an error if a listed designator is missing from the new export. The STEP export has no copper or silkscreen, so the model shows the bare board and components.
+The first script draws the copper, solder mask and silkscreen from the Gerbers as two images. It needs Node.js with Playwright to turn the drawing into pixels. Board colours are the `COLORS` table at the top of that script. The second script meshes the STEP file, wraps the images onto the board, and writes dist/assets/mango-control-board.glb and control-board.json.
+
+The component groups are the `GROUPS` table at the top of build-control-board.py, keyed by designator (U1, CN3, F7). Footprints whose parts have no 3D model, such as the ESP32 sockets and encoder plugs, are listed there as rectangles in board millimetres and show as highlight patches. The script stops with an error if a listed designator is missing from a new export. Bump the `?v=` tags for the model and control-board.json in dist/index.html and dist/electrical.js after rebuilding.
 
 ## Materials & pricing
 Edit the #pricing section of dist/index.html. All unknown purchase costs and quantities are deliberately TBD. Keep recorded purchase costs distinct from retail estimates; keep development equipment distinct from onboard robot materials. Category filtering is in pricing.js and responsive presentation in pricing.css.

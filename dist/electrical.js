@@ -13,7 +13,8 @@
   const loading = viewer.querySelector('.board-loading');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const WASH = [0.9, 0.93, 0.87];       // colour the rest of the board fades toward
+  const WASH = [0.52, 0.55, 0.5];       // pale tint added to faded parts
+  const PATCH_GLOW = [0.5, 0.68, 0.12]; // lime glow on a selected footprint patch
   const groups = new Map();             // id -> marker, target, radius, side
   const original = new Map();           // material -> base colour
   const pins = new Map();               // id -> hotspot button
@@ -24,12 +25,21 @@
     return item.querySelector('.board-part-title').firstChild.textContent.trim();
   }
 
+  // Fade everything except the selected group. Fading lowers a material's own colour
+  // and adds a flat pale tint, which also works on the textured board faces.
+  // "<group>/patch" materials mark footprints with no 3D part; they show only when selected.
   function paint() {
     for (const [material, colour] of original) {
-      const dim = selected && material.name.split('/')[0] !== selected;
-      material.pbrMetallicRoughness.setBaseColorFactor(dim
-        ? [...colour.slice(0, 3).map((value, i) => value + (WASH[i] - value) * 0.78), colour[3]]
-        : colour);
+      const [owner, kind] = material.name.split('/');
+      if (kind === 'patch') {
+        const shown = owner === selected;
+        material.pbrMetallicRoughness.setBaseColorFactor([...colour.slice(0, 3), shown ? 0.8 : 0]);
+        material.setEmissiveFactor(shown ? PATCH_GLOW : [0, 0, 0]);
+        continue;
+      }
+      const dim = selected && owner !== selected;
+      material.pbrMetallicRoughness.setBaseColorFactor(dim ? [...colour.slice(0, 3).map(value => value * 0.3), colour[3]] : colour);
+      material.setEmissiveFactor(dim ? WASH : [0, 0, 0]);
     }
   }
 
@@ -136,7 +146,7 @@
     if (hint) hint.textContent = 'The 3D board could not be loaded. The list of parts still describes what each group does.';
   });
 
-  fetch('assets/control-board.json?v=revf')
+  fetch('assets/control-board.json?v=revf2')
     .then(response => {
       if (!response.ok) throw new Error('Board data unavailable');
       return response.json();

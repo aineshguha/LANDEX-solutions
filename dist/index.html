@@ -15,13 +15,13 @@
   <link rel="stylesheet" href="pricing.css?v=bright1">
   <link rel="stylesheet" href="cad.css?v=bright1">
   <link rel="stylesheet" href="cad-motion.css?v=bright1">
-  <link rel="stylesheet" href="electrical.css?v=revf1">
+  <link rel="stylesheet" href="electrical.css?v=revf2">
   <link rel="preload" href="assets/barlow-condensed-bold.ttf" as="font" type="font/ttf" crossorigin>
   <script type="module" src="assets/model-viewer.min.js"></script>
   <script src="cad-motion.js?v=c72b5bbc4d" defer></script>
   <script src="app.js?v=bright1" defer></script>
   <script src="pricing.js?v=bright1" defer></script>
-  <script src="electrical.js?v=revf1" defer></script>
+  <script src="electrical.js?v=revf2" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -300,9 +300,8 @@
             <p class="kicker"><span>08</span> Electronics</p>
             <h2 id="electrical-heading">One board. Power and control.</h2>
           </div>
-          <p class="lead">The Mango Control Hub is the control board we designed for ATCR 1. It takes battery power in and sends protected power and motor drive out to the rest of the robot.</p>
+          <p class="lead">The Mango Control Hub is the control board we designed and built for ATCR 1. It takes power from one battery, drives up to eight motors, and connects the robot’s controllers, sensors, servos and Raspberry Pi.</p>
         </div>
-        <p class="draft-note"><strong>Draft copy.</strong> Items marked “To confirm” describe component roles inferred from the board model and need the designer’s sign-off.</p>
         <div class="board-explorer" id="board-explorer">
           <div class="board-stage">
             <div class="board-bar">
@@ -312,58 +311,70 @@
                 <button type="button" id="board-flip" aria-pressed="false">Flip board</button>
               </div>
             </div>
-            <model-viewer id="board-model" src="assets/mango-control-board.glb?v=revf" alt="3D model of the Mango Control Hub circuit board. Use the numbered list to learn what each group of components does." camera-controls touch-action="pan-y" camera-orbit="25deg 55deg auto" min-camera-orbit="auto auto 0.04m" max-camera-orbit="auto auto 0.6m" environment-image="neutral" exposure="1" tone-mapping="aces" shadow-intensity="0.8" shadow-softness="0.9" interaction-prompt="none" loading="lazy"><div slot="progress-bar" class="board-loading" role="status" aria-live="polite">Loading the board…</div></model-viewer>
+            <model-viewer id="board-model" src="assets/mango-control-board.glb?v=revf2" alt="3D model of the Mango Control Hub circuit board, a green board with blue screw terminals. Use the numbered list to learn what each group of components does." camera-controls touch-action="pan-y" camera-orbit="25deg 55deg auto" min-camera-orbit="auto auto 0.04m" max-camera-orbit="auto auto 0.6m" environment-image="neutral" exposure="1" tone-mapping="aces" shadow-intensity="0.8" shadow-softness="0.9" interaction-prompt="none" loading="lazy"><div slot="progress-bar" class="board-loading" role="status" aria-live="polite">Loading the board…</div></model-viewer>
             <p class="board-hint" id="board-hint">Select a number to see what that part of the board does. Drag to rotate, scroll to zoom.</p>
           </div>
           <ol class="board-parts" id="board-parts" aria-label="Parts of the Mango Control Hub">
             <li data-part="battery-input">
-              <button type="button" class="board-part-toggle" aria-expanded="true" aria-controls="board-part-battery-input"><span class="board-part-number">1</span><span class="board-part-title">Battery input<small>XT60 connector and protection</small></span><span class="board-part-arrow" aria-hidden="true">+</span></button>
-              <div class="board-part-body" id="board-part-battery-input"><p>The battery plugs into a single XT60 connector. The protection parts directly behind it guard the board against a reversed battery and voltage spikes before power reaches anything else. <span class="draft-chip">To confirm</span></p></div>
+              <button type="button" class="board-part-toggle" aria-expanded="true" aria-controls="board-part-battery-input"><span class="board-part-number">1</span><span class="board-part-title">Battery input<small>XT60 connector · reverse-polarity protection</small></span><span class="board-part-arrow" aria-hidden="true">+</span></button>
+              <div class="board-part-body" id="board-part-battery-input"><p>A 3S LiPo battery plugs into the XT60 connector. Two MOSFETs behind it block current if the battery is connected backwards, and a TVS diode clamps voltage spikes before they reach the rest of the board.</p></div>
             </li>
             <li data-part="fuses">
-              <button type="button" class="board-part-toggle" aria-expanded="true" aria-controls="board-part-fuses"><span class="board-part-number">2</span><span class="board-part-title">Fuses<small>12 fuses, one per power path</small></span><span class="board-part-arrow" aria-hidden="true">+</span></button>
-              <div class="board-part-body" id="board-part-fuses"><p>Twelve fuses protect the motor channels and power outputs individually. A stalled motor or a shorted wire blows its own fuse instead of taking down the whole robot.</p></div>
-            </li>
-            <li data-part="motor-bridges">
-              <button type="button" class="board-part-toggle" aria-expanded="true" aria-controls="board-part-motor-bridges"><span class="board-part-number">3</span><span class="board-part-title">High-current motor channels<small>4 channels · 16 power transistors</small></span><span class="board-part-arrow" aria-hidden="true">+</span></button>
-              <div class="board-part-body" id="board-part-motor-bridges"><p>Four high-current channels. Each has a driver chip, four power transistors arranged as an H-bridge, and a current-sense resistor, so the board can run a motor in either direction and measure how hard it is working. <span class="draft-chip">To confirm</span></p></div>
-            </li>
-            <li data-part="compact-drivers">
-              <button type="button" class="board-part-toggle" aria-expanded="true" aria-controls="board-part-compact-drivers"><span class="board-part-number">4</span><span class="board-part-title">Compact motor drivers<small>4 single-chip drivers</small></span><span class="board-part-arrow" aria-hidden="true">+</span></button>
-              <div class="board-part-body" id="board-part-compact-drivers"><p>Four more driver chips with the bridge built in. They handle smaller loads without the space a discrete bridge needs. <span class="draft-chip">To confirm</span></p></div>
-            </li>
-            <li data-part="bulk-capacitors">
-              <button type="button" class="board-part-toggle" aria-expanded="true" aria-controls="board-part-bulk-capacitors"><span class="board-part-number">5</span><span class="board-part-title">Bulk capacitors<small>14 capacitors beside the drivers</small></span><span class="board-part-arrow" aria-hidden="true">+</span></button>
-              <div class="board-part-body" id="board-part-bulk-capacitors"><p>Large capacitors next to each driver store energy locally. They smooth the supply when motors start, stop or reverse.</p></div>
-            </li>
-            <li data-part="output-terminals">
-              <button type="button" class="board-part-toggle" aria-expanded="true" aria-controls="board-part-output-terminals"><span class="board-part-number">6</span><span class="board-part-title">Screw terminals<small>17 two-pin outputs</small></span><span class="board-part-arrow" aria-hidden="true">+</span></button>
-              <div class="board-part-body" id="board-part-output-terminals"><p>Seventeen screw terminals carry power out to motors and other devices. Wires clamp in with a screwdriver, so nothing has to be soldered on the robot.</p></div>
+              <button type="button" class="board-part-toggle" aria-expanded="true" aria-controls="board-part-fuses"><span class="board-part-number">2</span><span class="board-part-title">Blade fuses<small>12 fuse holders</small></span><span class="board-part-arrow" aria-hidden="true">+</span></button>
+              <div class="board-part-body" id="board-part-fuses"><p>Every motor channel has its own blade fuse: 10 A on the four heavy-duty channels and 5 A on the four core channels. The other holders protect the servo and lighting supplies. A fault on one output blows its own fuse instead of stopping the whole robot.</p></div>
             </li>
             <li data-part="regulators">
-              <button type="button" class="board-part-toggle" aria-expanded="true" aria-controls="board-part-regulators"><span class="board-part-number">7</span><span class="board-part-title">Voltage regulators<small>3 switching regulators</small></span><span class="board-part-arrow" aria-hidden="true">+</span></button>
-              <div class="board-part-body" id="board-part-regulators"><p>Three switching regulators, each with its own inductor, step the battery voltage down to the lower voltages the rest of the robot needs. <span class="draft-chip">To confirm</span></p></div>
+              <button type="button" class="board-part-toggle" aria-expanded="true" aria-controls="board-part-regulators"><span class="board-part-number">3</span><span class="board-part-title">Voltage regulators<small>5 V, 3.3 V and servo supplies</small></span><span class="board-part-arrow" aria-hidden="true">+</span></button>
+              <div class="board-part-body" id="board-part-regulators"><p>Three switching regulators step the battery voltage down. A 10 A, 5 V supply feeds the Raspberry Pi and the controllers. A 2 A, 3.3 V supply feeds the sensors and logic. The third makes a separate supply for hobby servos, set to 5, 6 or 7.4 V with jumpers.</p></div>
             </li>
-            <li data-part="control-ics">
-              <button type="button" class="board-part-toggle" aria-expanded="true" aria-controls="board-part-control-ics"><span class="board-part-number">8</span><span class="board-part-title">Control chips<small>On the underside of the board</small></span><span class="board-part-arrow" aria-hidden="true">+</span></button>
-              <div class="board-part-body" id="board-part-control-ics"><p>The control chips sit on the underside, away from the high-current parts. They turn commands from the robot’s computer into signals for the drivers. <span class="draft-chip">To confirm</span></p></div>
+            <li data-part="controllers">
+              <button type="button" class="board-part-toggle" aria-expanded="true" aria-controls="board-part-controllers"><span class="board-part-number">4</span><span class="board-part-title">ESP32-S3 controllers<small>Two plug-in boards · sockets shown, boards not modelled</small></span><span class="board-part-arrow" aria-hidden="true">+</span></button>
+              <div class="board-part-body" id="board-part-controllers"><p>Two ESP32-S3 development boards plug into these sockets. The first runs the four heavy-duty motors, reads their encoders and listens to the radio receiver. The second runs the four core motors and their encoders, and talks to the Raspberry Pi and the servo bus.</p></div>
             </li>
-            <li data-part="signal-headers">
-              <button type="button" class="board-part-toggle" aria-expanded="true" aria-controls="board-part-signal-headers"><span class="board-part-number">9</span><span class="board-part-title">Signal headers<small>Pin headers for control and sensors</small></span><span class="board-part-arrow" aria-hidden="true">+</span></button>
-              <div class="board-part-body" id="board-part-signal-headers"><p>Rows of pin headers connect the hub to the robot’s computer, and to sensors and servo-style devices. <span class="draft-chip">To confirm</span></p></div>
+            <li data-part="hd-motor-channels">
+              <button type="button" class="board-part-toggle" aria-expanded="true" aria-controls="board-part-hd-motor-channels"><span class="board-part-number">5</span><span class="board-part-title">Heavy-duty motor channels<small>4 channels · DRV8701 drivers and 16 MOSFETs</small></span><span class="board-part-arrow" aria-hidden="true">+</span></button>
+              <div class="board-part-body" id="board-part-hd-motor-channels"><p>Four channels for the largest motors. In each one a DRV8701 gate driver switches four power MOSFETs arranged as an H-bridge, so the motor can run in either direction. A sense resistor lets the driver limit current to about 9 A, and the large capacitors beside each bridge steady the supply.</p></div>
             </li>
-            <li data-part="usb-expansion">
-              <button type="button" class="board-part-toggle" aria-expanded="true" aria-controls="board-part-usb-expansion"><span class="board-part-number">10</span><span class="board-part-title">USB-C and accessory port<small>USB-C power and a 4-pin JST connector</small></span><span class="board-part-arrow" aria-hidden="true">+</span></button>
-              <div class="board-part-body" id="board-part-usb-expansion"><p>A USB-C power port and a small four-pin JST connector, the size used by plug-in sensor boards.</p></div>
+            <li data-part="core-motor-channels">
+              <button type="button" class="board-part-toggle" aria-expanded="true" aria-controls="board-part-core-motor-channels"><span class="board-part-number">6</span><span class="board-part-title">Core motor channels<small>4 channels · DRV8874 drivers</small></span><span class="board-part-arrow" aria-hidden="true">+</span></button>
+              <div class="board-part-body" id="board-part-core-motor-channels"><p>Four more channels for smaller motors. Each DRV8874 chip contains a complete H-bridge and limits current to about 3.7 A.</p></div>
+            </li>
+            <li data-part="encoders">
+              <button type="button" class="board-part-toggle" aria-expanded="true" aria-controls="board-part-encoders"><span class="board-part-number">7</span><span class="board-part-title">Encoder inputs<small>8 four-pin plugs · shown as pads, plugs not modelled</small></span><span class="board-part-arrow" aria-hidden="true">+</span></button>
+              <div class="board-part-body" id="board-part-encoders"><p>Eight plugs, one for each motor channel, read quadrature encoders. They tell the controllers how far and how fast each motor has turned.</p></div>
+            </li>
+            <li data-part="output-terminals">
+              <button type="button" class="board-part-toggle" aria-expanded="true" aria-controls="board-part-output-terminals"><span class="board-part-number">8</span><span class="board-part-title">Screw terminals<small>16 two-pin outputs</small></span><span class="board-part-arrow" aria-hidden="true">+</span></button>
+              <div class="board-part-body" id="board-part-output-terminals"><p>Eight terminals connect the motors. The others supply battery voltage, 5 V and 3.3 V to other devices, power for servos, and a feed for a battery voltage display. Wires clamp in with a screwdriver, so nothing is soldered on the robot.</p></div>
+            </li>
+            <li data-part="servo-ports">
+              <button type="button" class="board-part-toggle" aria-expanded="true" aria-controls="board-part-servo-ports"><span class="board-part-number">9</span><span class="board-part-title">Servo ports<small>6 PWM outputs and a serial servo bus</small></span><span class="board-part-arrow" aria-hidden="true">+</span></button>
+              <div class="board-part-body" id="board-part-servo-ports"><p>Six three-pin headers drive hobby servos from the servo supply. Separate ports carry a half-duplex serial bus for smart servos, the type used in the SO-101 arm. Two jumpers next to them set the servo voltage.</p></div>
+            </li>
+            <li data-part="control-chips">
+              <button type="button" class="board-part-toggle" aria-expanded="true" aria-controls="board-part-control-chips"><span class="board-part-number">10</span><span class="board-part-title">Sensors and control chips<small>On the underside of the board</small></span><span class="board-part-arrow" aria-hidden="true">+</span></button>
+              <div class="board-part-body" id="board-part-control-chips"><p>Underneath are a BNO085 motion sensor that reports the robot’s orientation, a PCA9685 that generates the six servo signals, two MCP23017 port expanders that add input and output pins, and a CAN bus transceiver.</p></div>
+            </li>
+            <li data-part="safety">
+              <button type="button" class="board-part-toggle" aria-expanded="true" aria-controls="board-part-safety"><span class="board-part-number">11</span><span class="board-part-title">Emergency stop and arming<small>Stop loop, enable gate and status light</small></span><span class="board-part-arrow" aria-hidden="true">+</span></button>
+              <div class="board-part-body" id="board-part-safety"><p>An emergency-stop switch wires into this terminal. A logic gate lets the motors run only when the controller asks for it and the stop loop is closed. The enable line is pulled low by default, so every driver stays asleep after a reset, brownout or crash. A green light shows when the board is armed.</p></div>
+            </li>
+            <li data-part="links">
+              <button type="button" class="board-part-toggle" aria-expanded="true" aria-controls="board-part-links"><span class="board-part-number">12</span><span class="board-part-title">Raspberry Pi and radio links<small>USB-C power, Pi serial plug, receiver plug</small></span><span class="board-part-arrow" aria-hidden="true">+</span></button>
+              <div class="board-part-body" id="board-part-links"><p>The USB-C port powers a Raspberry Pi 5 from the 5 V supply. A plug beside it carries serial data between the Pi and the second controller, with a shutdown request line. Another plug connects an ExpressLRS radio receiver for manual control.</p></div>
+            </li>
+            <li data-part="expansion">
+              <button type="button" class="board-part-toggle" aria-expanded="true" aria-controls="board-part-expansion"><span class="board-part-number">13</span><span class="board-part-title">Expansion headers<small>I²C, CAN and spare pins</small></span><span class="board-part-arrow" aria-hidden="true">+</span></button>
+              <div class="board-part-body" id="board-part-expansion"><p>Headers bring out I²C, including a Qwiic socket for plug-in sensor boards, the CAN bus, spare controller pins and the port-expander pins. New sensors and modules can be added without changing the board.</p></div>
             </li>
           </ol>
         </div>
-        <h3 class="board-why-heading">Why it suits ATCR 1 <span class="draft-chip">To confirm</span></h3>
+        <h3 class="board-why-heading">Why it suits ATCR 1</h3>
         <ul class="board-why">
-          <li><strong>One board instead of many</strong><span>Protection, motor drive and voltage regulation share one 180 × 135 mm board. That keeps wiring short inside a compact chassis.</span></li>
-          <li><strong>Protected by design</strong><span>Input protection and a fuse on every power path mean one fault stays one fault.</span></li>
-          <li><strong>Room to grow</strong><span>Eight motor channels and seventeen outputs leave capacity beyond the drivetrain for the arm and later additions.</span></li>
-          <li><strong>Easy to service</strong><span>An XT60 battery plug and screw terminals let the team rewire the robot with a screwdriver.</span></li>
+          <li><strong>One board instead of many</strong><span>Battery protection, eight motor drivers, three regulators and the sensor electronics share one 180 × 135 mm board. That keeps wiring short inside a compact chassis.</span></li>
+          <li><strong>Room for drive and arm</strong><span>Eight motor channels with encoder inputs, plus servo ports with their own supply, leave room for the drivetrain, the collection arm and later additions.</span></li>
+          <li><strong>Safe by default</strong><span>Motors stay off until the controller arms them and the emergency-stop loop is closed. Every motor channel is fused and current-limited.</span></li>
+          <li><strong>Manual and autonomous</strong><span>A radio receiver gives a person direct control, and the Raspberry Pi link lets the robot’s vision computer take over for autonomous work.</span></li>
         </ul>
       </div>
     </section>
