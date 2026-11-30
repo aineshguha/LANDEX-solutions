@@ -12,7 +12,7 @@
   <meta name="description" content="Meet ATCR 1. Landex Autonomous Solutions is developing a compact autonomous trash collecting robot for cleaner shared spaces. A Conrad Challenge project.">
   <link rel="icon" href="assets/landex-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=revf1">
-  <link rel="stylesheet" href="pricing.css?v=bright1">
+  <link rel="stylesheet" href="pricing.css?v=revf3">
   <link rel="stylesheet" href="cad.css?v=bright1">
   <link rel="stylesheet" href="cad-motion.css?v=bright1">
   <link rel="stylesheet" href="electrical.css?v=revf2">
@@ -180,7 +180,7 @@
         </div>
         <div class="pricing-summary">
           <div><span class="pricing-eyebrow">Total robot materials cost</span><strong>TBD <small>USD</small></strong><p>Actual purchase costs pending.</p></div>
-          <p>This is a materials budget in progress. Existing equipment, current CAD, and planned components are marked below. Development equipment, including the leader arm, is separate from the onboard robot materials total.</p>
+          <p>This is a materials budget in progress. Existing equipment, our control board, current CAD, and planned components are marked below. Development equipment, including the leader arm, is separate from the onboard robot materials total.</p>
         </div>
         <div class="pricing-filters" role="group" aria-label="Filter materials by category">
           <button type="button" data-material-filter="all" aria-pressed="true" aria-controls="pricing-table">All materials</button>
@@ -188,9 +188,10 @@
           <button type="button" data-material-filter="arm" aria-pressed="false" aria-controls="pricing-table">Robotic arm</button>
           <button type="button" data-material-filter="compute" aria-pressed="false" aria-controls="pricing-table">Compute &amp; vision</button>
           <button type="button" data-material-filter="structure" aria-pressed="false" aria-controls="pricing-table">Structure &amp; power</button>
+          <button type="button" data-material-filter="electronics" aria-pressed="false" aria-controls="pricing-table">Control electronics</button>
           <button type="button" data-material-filter="development" aria-pressed="false" aria-controls="pricing-table">Development gear</button>
         </div>
-        <p id="pricing-filter-status" class="pricing-filter-status" role="status" aria-live="polite" aria-atomic="true">Showing all 17 material groups.</p>
+        <p id="pricing-filter-status" class="pricing-filter-status" role="status" aria-live="polite" aria-atomic="true">Showing all 24 material groups.</p>
         <div class="pricing-card">
           <table id="pricing-table" class="pricing-table">
             <caption>Working materials record. Costs are in USD; TBD means the purchase cost has not been recorded. Quantities refer to hardware or stock to source, not CAD body counts.</caption>
@@ -209,7 +210,7 @@
             </tbody>
             <tbody data-material-category="compute">
               <tr class="pricing-category"><th colspan="4" scope="rowgroup">Compute &amp; vision</th></tr>
-              <tr data-material-row><th scope="row">Onboard computer <span>Perception and autonomous control; final board and specification TBD.</span></th><td data-label="Quantity">TBD</td><td data-label="Status"><span class="material-state planned">Planned</span></td><td data-label="Cost (USD)" class="material-cost">TBD</td></tr>
+              <tr data-material-row><th scope="row">Raspberry Pi 5 <span>Onboard computer for perception and autonomous control. Powered from the control hub over USB-C and linked to it by a serial connection.</span></th><td data-label="Quantity">1</td><td data-label="Status"><span class="material-state planned">Planned</span></td><td data-label="Cost (USD)" class="material-cost">TBD</td></tr>
               <tr data-material-row><th scope="row">Cameras &amp; perception hardware <span>Litter detection and manipulator guidance; models to specify.</span></th><td data-label="Quantity">TBD</td><td data-label="Status"><span class="material-state planned">Planned</span></td><td data-label="Cost (USD)" class="material-cost">TBD</td></tr>
               <tr data-material-row><th scope="row">Navigation sensors <span>Support for approach and object localization; final sensor mix TBD.</span></th><td data-label="Quantity">TBD</td><td data-label="Status"><span class="material-state planned">Planned</span></td><td data-label="Cost (USD)" class="material-cost">TBD</td></tr>
             </tbody>
@@ -217,10 +218,20 @@
               <tr class="pricing-category"><th colspan="4" scope="rowgroup">Structure, power &amp; collection</th></tr>
               <tr data-material-row><th scope="row">Sheet-metal chassis <span>Current CAD foundation; material, stock size and fabrication costs to confirm.</span></th><td data-label="Quantity">TBD</td><td data-label="Status"><span class="material-state design">In CAD</span></td><td data-label="Cost (USD)" class="material-cost">TBD</td></tr>
               <tr data-material-row><th scope="row">Mounts, brackets &amp; standoffs <span>Support for the arm, electronics and collection system.</span></th><td data-label="Quantity">TBD</td><td data-label="Status"><span class="material-state planned">Planned</span></td><td data-label="Cost (USD)" class="material-cost">TBD</td></tr>
-              <tr data-material-row><th scope="row">Robot battery <span>Battery represented in CAD; final model, capacity and charger to confirm.</span></th><td data-label="Quantity">TBD</td><td data-label="Status"><span class="material-state design">In CAD</span></td><td data-label="Cost (USD)" class="material-cost">TBD</td></tr>
-              <tr data-material-row><th scope="row">Power, drive control &amp; wiring <span>Motor driver, power distribution, connectors and switches; parts to specify.</span></th><td data-label="Quantity">TBD</td><td data-label="Status"><span class="material-state planned">Planned</span></td><td data-label="Cost (USD)" class="material-cost">TBD</td></tr>
+              <tr data-material-row><th scope="row">Robot battery <span>3S LiPo pack with an XT60 plug, which the control hub is designed for. Pack is represented in CAD; capacity and charger to confirm.</span></th><td data-label="Quantity">TBD</td><td data-label="Status"><span class="material-state design">In CAD</span></td><td data-label="Cost (USD)" class="material-cost">TBD</td></tr>
+              <tr data-material-row><th scope="row">Wiring, switches &amp; main fuse <span>Battery leads with an external main fuse, emergency-stop switch and motor wiring. Motor drive and power distribution are on the control hub.</span></th><td data-label="Quantity">TBD</td><td data-label="Status"><span class="material-state planned">Planned</span></td><td data-label="Cost (USD)" class="material-cost">TBD</td></tr>
               <tr data-material-row><th scope="row">Fasteners &amp; retention hardware <span>Screws, nuts, spacers and shaft retention for the final assembly.</span></th><td data-label="Quantity">TBD</td><td data-label="Status"><span class="material-state planned">Planned</span></td><td data-label="Cost (USD)" class="material-cost">TBD</td></tr>
               <tr data-material-row><th scope="row">Collection basket &amp; liner <span>Onboard storage and removable liner; final materials to specify.</span></th><td data-label="Quantity">TBD</td><td data-label="Status"><span class="material-state planned">Planned</span></td><td data-label="Cost (USD)" class="material-cost">TBD</td></tr>
+            </tbody>
+            <tbody data-material-category="electronics">
+              <tr class="pricing-category"><th colspan="4" scope="rowgroup">Control electronics <span>Mango Control Hub, from the Rev F schematic</span></th></tr>
+              <tr data-material-row><th scope="row">Mango Control Hub circuit board <span>Our custom control board, revision F. Two-layer, 180 × 135 mm, designed in EasyEDA Pro.</span></th><td data-label="Quantity">1 board</td><td data-label="Status"><span class="material-state owned">Built</span></td><td data-label="Cost (USD)" class="material-cost">TBD</td></tr>
+              <tr data-material-row><th scope="row">Motor drivers <span>Heavy-duty channels: 4 × DRV8701 gate drivers with 16 × NCEP4090GU MOSFETs. Core channels: 4 × DRV8874 drivers.</span></th><td data-label="Quantity">8 channels</td><td data-label="Status"><span class="material-state onboard">On the hub</span></td><td data-label="Cost (USD)" class="material-cost">TBD</td></tr>
+              <tr data-material-row><th scope="row">Voltage regulators <span>2 × TPS56A37 and 1 × AP63203 switching regulators with their inductors, for the 5 V, 3.3 V and servo supplies.</span></th><td data-label="Quantity">3 supplies</td><td data-label="Status"><span class="material-state onboard">On the hub</span></td><td data-label="Cost (USD)" class="material-cost">TBD</td></tr>
+              <tr data-material-row><th scope="row">Sensor &amp; interface chips <span>BNO085 motion sensor, PCA9685 servo signal generator, 2 × MCP23017 port expanders, SN65HVD230 CAN transceiver and four small logic chips.</span></th><td data-label="Quantity">9 chips</td><td data-label="Status"><span class="material-state onboard">On the hub</span></td><td data-label="Cost (USD)" class="material-cost">TBD</td></tr>
+              <tr data-material-row><th scope="row">Connectors &amp; protection <span>XT60 battery connector, 17 screw terminals, 12 blade fuse holders, USB-C port and pin headers, with reverse-polarity MOSFETs and a TVS diode. Blade fuses to fit.</span></th><td data-label="Quantity">1 set</td><td data-label="Status"><span class="material-state onboard">On the hub</span></td><td data-label="Cost (USD)" class="material-cost">TBD</td></tr>
+              <tr data-material-row><th scope="row">ESP32-S3-DevKitC-1 controller boards <span>Plug into the hub. One runs the heavy-duty motor channels and the radio link; the other runs the core channels, the Raspberry Pi link and the servo bus.</span></th><td data-label="Quantity">2</td><td data-label="Status"><span class="material-state planned">Planned</span></td><td data-label="Cost (USD)" class="material-cost">TBD</td></tr>
+              <tr data-material-row><th scope="row">ExpressLRS radio receiver <span>Manual control link that plugs into the hub. Model to confirm.</span></th><td data-label="Quantity">1</td><td data-label="Status"><span class="material-state planned">Planned</span></td><td data-label="Cost (USD)" class="material-cost">TBD</td></tr>
             </tbody>
             <tbody data-material-category="development" class="pricing-development">
               <tr class="pricing-category"><th colspan="4" scope="rowgroup">Development gear <span>Separate from robot materials total</span></th></tr>
@@ -230,7 +241,7 @@
           </table>
         </div>
         <div class="pricing-notes">
-          <p><strong>A record that grows with the build.</strong> “Owned” reflects hardware confirmed in our project records. “In CAD” describes the design, and “Planned” identifies work still ahead.</p>
+          <p><strong>A record that grows with the build.</strong> “Owned” reflects hardware confirmed in our project records, and “Built” marks the control board we designed and made. “On the hub” lists parts that are on that board. “In CAD” describes the design, and “Planned” identifies work still ahead.</p>
           <p>Final purchase quantities and costs are pending. CAD body counts do not equal quantities to buy. This is a working materials record, with no final build total yet.</p>
         </div>
       </div>
@@ -372,7 +383,7 @@
         <h3 class="board-why-heading">Why it suits ATCR 1</h3>
         <ul class="board-why">
           <li><strong>One board instead of many</strong><span>Battery protection, eight motor drivers, three regulators and the sensor electronics share one 180 × 135 mm board. That keeps wiring short inside a compact chassis.</span></li>
-          <li><strong>Room for drive and arm</strong><span>Eight motor channels with encoder inputs, plus servo ports with their own supply, leave room for the drivetrain, the collection arm and later additions.</span></li>
+          <li><strong>Drive and arm on one board</strong><span>Eight motor channels with encoder inputs run the drivetrain, with channels to spare. The arm uses servos, which get their own ports and power supply.</span></li>
           <li><strong>Safe by default</strong><span>Motors stay off until the controller arms them and the emergency-stop loop is closed. Every motor channel is fused and current-limited.</span></li>
           <li><strong>Manual and autonomous</strong><span>A radio receiver gives a person direct control, and the Raspberry Pi link lets the robot’s vision computer take over for autonomous work.</span></li>
         </ul>

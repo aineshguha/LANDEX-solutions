@@ -35,6 +35,7 @@
 .material-state { display: inline-block; padding: 4px 12px; border-radius: 999px; background: #eef1ea; color: #45523f; font-size: 14px; font-weight: 600; line-height: 1.4; white-space: nowrap; }
 .material-state.owned { background: #d9f2b4; color: #24540f; }
 .material-state.design { background: #dcecf7; color: #1d4f72; }
+.material-state.onboard { background: #e3f1d5; color: #2c5a18; }
 .material-state.planned { background: #f1efe6; color: #5c563f; }
 
 .pricing-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 28px; }
