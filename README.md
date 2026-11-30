@@ -17,8 +17,23 @@ The viewer uses a local assembly export. For the neutral reference, export the c
 - Interactive viewer: @google/model-viewer 4.1.0, Google (Apache-2.0), self-hosted from its official npm distribution.
 - Brand mark: custom SVG created for this site.
 
+## Design
+The site uses one bright theme. Colours, radii and fonts are CSS variables at the top of dist/styles.css (`:root`); change them there and every section follows. Body text is 16–17px and no visible label is smaller than 12px. Keep it that way so the page stays readable for judges.
+
+- dist/styles.css: theme, header, hero and the page sections.
+- dist/pricing.css: materials table, including the stacked mobile layout.
+- dist/cad.css and dist/cad-motion.css: the Explore viewer and its motion controls.
+
+Stylesheets and scripts are linked with a `?v=` tag in dist/index.html. Change the tag when you edit a file so returning visitors get the new version.
+
 ## Validation
-Run node --check dist/app.js and serve dist using python3 -m http.server 4173 --directory dist.
+Run node --check dist/app.js, then the interaction tests:
+
+```sh
+node --test qa-agent/tests/*.mjs
+```
+
+Serve dist using python3 -m http.server 4173 --directory dist.
 
 ## CAD systems
 The CAD section has Drivetrain, Full Robot, and SO Arm tabs based on Onshape Assembly 5. Wheels and the six arm joints can be posed with controls below the model. To drag a part, select it and activate **Drag selected part**. Choose **Orbit** to return to camera movement. **Reset pose** restores the assembly export pose.

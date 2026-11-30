@@ -5,9 +5,9 @@ menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true')closeMenu({restoreFocus:true})});
 const goals={
-  build:{eyebrow:'NEXT STEP / SYSTEM INTEGRATION',title:'One robot.<br>One connected workflow.',description:'Connect camera-based detection, autonomous approach, SO-101 grasping, and deposit into an onboard basket. Develop selective collection that leaves uncertain or potentially hazardous objects alone.',steps:[['DETECT','See ordinary litter'],['APPROACH','Navigate to the object'],['COLLECT','Grasp and deposit']]},
-  test:{eyebrow:'NEXT STEP / CONTROLLED TESTING',title:'Learn from the ground up.',description:'Evaluate the robot on pavement, grass, and sand, in varied lighting. Measure collection success, time per pickup, navigation reliability, and energy use before making performance claims.',steps:[['VARY','Surfaces and lighting'],['MEASURE','Success, time, energy'],['LEARN','Compare and improve']]},
-  refine:{eyebrow:'LONGER TERM / PRACTICAL USE',title:'Make every iteration count.',description:'Refine object rejection, wheel design, and the collection basket. Explore a return-to-base workflow and liner handoff so people can collect and sort the waste with less repetitive pickup work.',steps:[['REFINE','Improve the design'],['RETURN','Explore base handoff'],['SUPPORT','Help maintenance teams']]}
+  build:{eyebrow:'Next step · System integration',title:'One robot.<br>One connected workflow.',description:'Connect camera-based detection, autonomous approach, SO-101 grasping, and deposit into an onboard basket. Develop selective collection that leaves uncertain or potentially hazardous objects alone.',steps:[['DETECT','See ordinary litter'],['APPROACH','Navigate to the object'],['COLLECT','Grasp and deposit']]},
+  test:{eyebrow:'Next step · Controlled testing',title:'Learn from the ground up.',description:'Evaluate the robot on pavement, grass, and sand, in varied lighting. Measure collection success, time per pickup, navigation reliability, and energy use before making performance claims.',steps:[['VARY','Surfaces and lighting'],['MEASURE','Success, time, energy'],['LEARN','Compare and improve']]},
+  refine:{eyebrow:'Longer term · Practical use',title:'Make every iteration count.',description:'Refine object rejection, wheel design, and the collection basket. Explore a return-to-base workflow and liner handoff so people can collect and sort the waste with less repetitive pickup work.',steps:[['REFINE','Improve the design'],['RETURN','Explore base handoff'],['SUPPORT','Help maintenance teams']]}
 };
 const tabs=[...document.querySelectorAll('[data-goal]')];
 function selectGoal(tab){const data=goals[tab.dataset.goal];tabs.forEach(t=>{const active=t===tab;t.setAttribute('aria-selected',String(active));t.tabIndex=active?0:-1});document.querySelector('#goal-panel').setAttribute('aria-labelledby',tab.id);document.querySelector('#goal-eyebrow').textContent=data.eyebrow;document.querySelector('#goal-title').innerHTML=data.title;document.querySelector('#goal-description').textContent=data.description;document.querySelectorAll('.workflow>div').forEach((node,i)=>{node.querySelector('strong').textContent=data.steps[i][0];node.querySelector('small').textContent=data.steps[i][1]})}
@@ -52,21 +52,21 @@ const cadSources = {
   drivetrain: {
     src: 'assets/atcr1-drivetrain-motion.glb?v=assembly5',
     orbit: '140deg 65deg auto',
-    name: 'DRIVETRAIN / ASSEMBLY 5',
+    name: 'Drivetrain · Assembly 5',
     alt: 'ATCR 1 drivetrain from Onshape Assembly 5. Use the motion controls to turn the wheels.',
     note: 'Chassis and drivetrain geometry from Assembly 5. Use the wheel control to turn the drive system.'
   },
   whole: {
     src: 'assets/atcr1-full-motion.glb?v=assembly5',
     orbit: '140deg 65deg auto',
-    name: 'FULL ROBOT / ASSEMBLY 5',
+    name: 'Full robot · Assembly 5',
     alt: 'Full ATCR 1 robot assembly, including the drivetrain, collection basket, and arm. Use the motion controls to turn the wheels and pose the arm.',
     note: 'The full Assembly 5 export shows how the drivetrain, collection basket, and SO arm fit together.'
   },
   arm: {
     src: 'assets/atcr1-arm-motion.glb?v=assembly5',
     orbit: '40deg 65deg auto',
-    name: 'SO ARM / ASSEMBLY 5',
+    name: 'SO arm · Assembly 5',
     alt: 'SO arm from Onshape Assembly 5. Use the joint controls to turn the base, pose the links, and move the gripper.',
     note: 'Standalone view of the arm subassembly. Assembly 5 names this CAD reference SO_ARM_100 Assembly. The selected project hardware is SO-101.'
   }

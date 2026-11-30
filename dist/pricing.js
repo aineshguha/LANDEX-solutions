@@ -12,7 +12,9 @@
       group.hidden = category !== 'all' && group.dataset.materialCategory !== category;
       if (!group.hidden) rowCount += group.querySelectorAll('[data-material-row]').length;
     });
-    const label = category === 'all' ? 'all' : button.textContent.trim().toLowerCase();
-    status.textContent = `Showing ${label} ${rowCount === 1 ? '— 1 material group' : `— ${rowCount} material groups`}.`;
+    const noun = rowCount === 1 ? 'material group' : 'material groups';
+    status.textContent = category === 'all'
+      ? `Showing all ${rowCount} ${noun}.`
+      : `Showing ${rowCount} ${noun} in ${button.textContent.trim()}.`;
   }));
 })();
