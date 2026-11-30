@@ -186,11 +186,15 @@ footer .brand-name small { color: #b9c9ad; }
 .footer-bottom { width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; margin-top: 8px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .14); font-size: 14px; color: #b9c9ad; }
 footer :is(a, button):focus-visible { outline-color: var(--lime); }
 
-/* Tablet */
-@media (max-width: 1050px) {
+/* Compact navigation so all links fit on small laptops */
+@media (max-width: 1200px) {
   .header nav { font-size: 14px; gap: 0; }
   .header nav > a { padding: 8px 9px; }
   .header nav .nav-cad { padding: 9px 14px; margin-left: 6px; }
+}
+
+/* Tablet */
+@media (max-width: 1050px) {
   .section { padding: 76px 0; }
   .section-head.split { gap: 36px; }
   .hero-main { gap: 32px; }
@@ -202,7 +206,7 @@ footer :is(a, button):focus-visible { outline-color: var(--lime); }
 }
 
 /* Collapsed navigation */
-@media (max-width: 950px) {
+@media (max-width: 1000px) {
   html { scroll-padding-top: 80px; }
   .header-inner { height: 68px; }
   .menu-toggle { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px; width: 46px; height: 46px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); }

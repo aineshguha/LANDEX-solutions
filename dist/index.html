@@ -11,15 +11,17 @@
   <title>Landex Autonomous Solutions — ATCR 1</title>
   <meta name="description" content="Meet ATCR 1. Landex Autonomous Solutions is developing a compact autonomous trash collecting robot for cleaner shared spaces. A Conrad Challenge project.">
   <link rel="icon" href="assets/landex-mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=bright1">
+  <link rel="stylesheet" href="styles.css?v=revf1">
   <link rel="stylesheet" href="pricing.css?v=bright1">
   <link rel="stylesheet" href="cad.css?v=bright1">
   <link rel="stylesheet" href="cad-motion.css?v=bright1">
+  <link rel="stylesheet" href="electrical.css?v=revf1">
   <link rel="preload" href="assets/barlow-condensed-bold.ttf" as="font" type="font/ttf" crossorigin>
   <script type="module" src="assets/model-viewer.min.js"></script>
   <script src="cad-motion.js?v=c72b5bbc4d" defer></script>
   <script src="app.js?v=bright1" defer></script>
   <script src="pricing.js?v=bright1" defer></script>
+  <script src="electrical.js?v=revf1" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -38,6 +40,7 @@
         <a href="#future">What's next</a>
         <a href="#pricing">Materials</a>
         <a href="#brief">Brief</a>
+        <a href="#electrical">Electronics</a>
         <a class="nav-cad" href="#explore">Explore the robot <span aria-hidden="true">→</span></a>
       </nav>
     </div>
@@ -288,6 +291,80 @@
             <p>Interactive export from Onshape Assembly 5. Joint controls pose the model within a demonstration range.</p>
           </div>
         </div>
+      </div>
+    </section>
+    <section id="electrical" class="electrical section tinted" aria-labelledby="electrical-heading">
+      <div class="container">
+        <div class="section-head split">
+          <div>
+            <p class="kicker"><span>08</span> Electronics</p>
+            <h2 id="electrical-heading">One board. Power and control.</h2>
+          </div>
+          <p class="lead">The Mango Control Hub is the control board we designed for ATCR 1. It takes battery power in and sends protected power and motor drive out to the rest of the robot.</p>
+        </div>
+        <p class="draft-note"><strong>Draft copy.</strong> Items marked “To confirm” describe component roles inferred from the board model and need the designer’s sign-off.</p>
+        <div class="board-explorer" id="board-explorer">
+          <div class="board-stage">
+            <div class="board-bar">
+              <span><i></i> Mango Control Hub · Rev F</span>
+              <div>
+                <button type="button" id="board-reset">Whole board</button>
+                <button type="button" id="board-flip" aria-pressed="false">Flip board</button>
+              </div>
+            </div>
+            <model-viewer id="board-model" src="assets/mango-control-board.glb?v=revf" alt="3D model of the Mango Control Hub circuit board. Use the numbered list to learn what each group of components does." camera-controls touch-action="pan-y" camera-orbit="25deg 55deg auto" min-camera-orbit="auto auto 0.04m" max-camera-orbit="auto auto 0.6m" environment-image="neutral" exposure="1" tone-mapping="aces" shadow-intensity="0.8" shadow-softness="0.9" interaction-prompt="none" loading="lazy"><div slot="progress-bar" class="board-loading" role="status" aria-live="polite">Loading the board…</div></model-viewer>
+            <p class="board-hint" id="board-hint">Select a number to see what that part of the board does. Drag to rotate, scroll to zoom.</p>
+          </div>
+          <ol class="board-parts" id="board-parts" aria-label="Parts of the Mango Control Hub">
+            <li data-part="battery-input">
+              <button type="button" class="board-part-toggle" aria-expanded="true" aria-controls="board-part-battery-input"><span class="board-part-number">1</span><span class="board-part-title">Battery input<small>XT60 connector and protection</small></span><span class="board-part-arrow" aria-hidden="true">+</span></button>
+              <div class="board-part-body" id="board-part-battery-input"><p>The battery plugs into a single XT60 connector. The protection parts directly behind it guard the board against a reversed battery and voltage spikes before power reaches anything else. <span class="draft-chip">To confirm</span></p></div>
+            </li>
+            <li data-part="fuses">
+              <button type="button" class="board-part-toggle" aria-expanded="true" aria-controls="board-part-fuses"><span class="board-part-number">2</span><span class="board-part-title">Fuses<small>12 fuses, one per power path</small></span><span class="board-part-arrow" aria-hidden="true">+</span></button>
+              <div class="board-part-body" id="board-part-fuses"><p>Twelve fuses protect the motor channels and power outputs individually. A stalled motor or a shorted wire blows its own fuse instead of taking down the whole robot.</p></div>
+            </li>
+            <li data-part="motor-bridges">
+              <button type="button" class="board-part-toggle" aria-expanded="true" aria-controls="board-part-motor-bridges"><span class="board-part-number">3</span><span class="board-part-title">High-current motor channels<small>4 channels · 16 power transistors</small></span><span class="board-part-arrow" aria-hidden="true">+</span></button>
+              <div class="board-part-body" id="board-part-motor-bridges"><p>Four high-current channels. Each has a driver chip, four power transistors arranged as an H-bridge, and a current-sense resistor, so the board can run a motor in either direction and measure how hard it is working. <span class="draft-chip">To confirm</span></p></div>
+            </li>
+            <li data-part="compact-drivers">
+              <button type="button" class="board-part-toggle" aria-expanded="true" aria-controls="board-part-compact-drivers"><span class="board-part-number">4</span><span class="board-part-title">Compact motor drivers<small>4 single-chip drivers</small></span><span class="board-part-arrow" aria-hidden="true">+</span></button>
+              <div class="board-part-body" id="board-part-compact-drivers"><p>Four more driver chips with the bridge built in. They handle smaller loads without the space a discrete bridge needs. <span class="draft-chip">To confirm</span></p></div>
+            </li>
+            <li data-part="bulk-capacitors">
+              <button type="button" class="board-part-toggle" aria-expanded="true" aria-controls="board-part-bulk-capacitors"><span class="board-part-number">5</span><span class="board-part-title">Bulk capacitors<small>14 capacitors beside the drivers</small></span><span class="board-part-arrow" aria-hidden="true">+</span></button>
+              <div class="board-part-body" id="board-part-bulk-capacitors"><p>Large capacitors next to each driver store energy locally. They smooth the supply when motors start, stop or reverse.</p></div>
+            </li>
+            <li data-part="output-terminals">
+              <button type="button" class="board-part-toggle" aria-expanded="true" aria-controls="board-part-output-terminals"><span class="board-part-number">6</span><span class="board-part-title">Screw terminals<small>17 two-pin outputs</small></span><span class="board-part-arrow" aria-hidden="true">+</span></button>
+              <div class="board-part-body" id="board-part-output-terminals"><p>Seventeen screw terminals carry power out to motors and other devices. Wires clamp in with a screwdriver, so nothing has to be soldered on the robot.</p></div>
+            </li>
+            <li data-part="regulators">
+              <button type="button" class="board-part-toggle" aria-expanded="true" aria-controls="board-part-regulators"><span class="board-part-number">7</span><span class="board-part-title">Voltage regulators<small>3 switching regulators</small></span><span class="board-part-arrow" aria-hidden="true">+</span></button>
+              <div class="board-part-body" id="board-part-regulators"><p>Three switching regulators, each with its own inductor, step the battery voltage down to the lower voltages the rest of the robot needs. <span class="draft-chip">To confirm</span></p></div>
+            </li>
+            <li data-part="control-ics">
+              <button type="button" class="board-part-toggle" aria-expanded="true" aria-controls="board-part-control-ics"><span class="board-part-number">8</span><span class="board-part-title">Control chips<small>On the underside of the board</small></span><span class="board-part-arrow" aria-hidden="true">+</span></button>
+              <div class="board-part-body" id="board-part-control-ics"><p>The control chips sit on the underside, away from the high-current parts. They turn commands from the robot’s computer into signals for the drivers. <span class="draft-chip">To confirm</span></p></div>
+            </li>
+            <li data-part="signal-headers">
+              <button type="button" class="board-part-toggle" aria-expanded="true" aria-controls="board-part-signal-headers"><span class="board-part-number">9</span><span class="board-part-title">Signal headers<small>Pin headers for control and sensors</small></span><span class="board-part-arrow" aria-hidden="true">+</span></button>
+              <div class="board-part-body" id="board-part-signal-headers"><p>Rows of pin headers connect the hub to the robot’s computer, and to sensors and servo-style devices. <span class="draft-chip">To confirm</span></p></div>
+            </li>
+            <li data-part="usb-expansion">
+              <button type="button" class="board-part-toggle" aria-expanded="true" aria-controls="board-part-usb-expansion"><span class="board-part-number">10</span><span class="board-part-title">USB-C and accessory port<small>USB-C power and a 4-pin JST connector</small></span><span class="board-part-arrow" aria-hidden="true">+</span></button>
+              <div class="board-part-body" id="board-part-usb-expansion"><p>A USB-C power port and a small four-pin JST connector, the size used by plug-in sensor boards.</p></div>
+            </li>
+          </ol>
+        </div>
+        <h3 class="board-why-heading">Why it suits ATCR 1 <span class="draft-chip">To confirm</span></h3>
+        <ul class="board-why">
+          <li><strong>One board instead of many</strong><span>Protection, motor drive and voltage regulation share one 180 × 135 mm board. That keeps wiring short inside a compact chassis.</span></li>
+          <li><strong>Protected by design</strong><span>Input protection and a fuse on every power path mean one fault stays one fault.</span></li>
+          <li><strong>Room to grow</strong><span>Eight motor channels and seventeen outputs leave capacity beyond the drivetrain for the arm and later additions.</span></li>
+          <li><strong>Easy to service</strong><span>An XT60 battery plug and screw terminals let the team rewire the robot with a screwdriver.</span></li>
+        </ul>
       </div>
     </section>
   </main>
