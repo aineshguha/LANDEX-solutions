@@ -1,0 +1,217 @@
+.cad-viewport {
+  position: relative;
+  min-width: 0;
+}
+
+.cad-viewport #cad-model {
+  display: block;
+}
+
+.viewer-shell.is-expanded .cad-viewport {
+  display: flex;
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.viewer-shell.is-expanded .cad-viewport #cad-model {
+  width: 100%;
+  height: 100%;
+  flex: 1 1 auto;
+}
+
+.cad-motion {
+  padding: 18px 22px;
+  background: #e7eadf;
+  border-top: 1px solid #b3bda8;
+  color: #263523;
+}
+
+.cad-motion[hidden], .cad-motion [hidden], .cad-motion-overlay[hidden] {
+  display: none;
+}
+
+.cad-motion-header, .cad-motion-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 16px;
+}
+
+.cad-motion-heading {
+  font-size: 17px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.cad-motion-toolbar {
+  margin: 8px 0 12px;
+}
+
+.cad-motion-toolbar button, .cad-motion-reset, .cad-motion-choice select {
+  min-height: 34px;
+  padding: 5px 11px;
+  border: 1px solid #86977c;
+  border-radius: 3px;
+  background: transparent;
+  color: #263523;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.cad-motion-modes, .cad-motion-choice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 8px;
+}
+
+.cad-motion-choice label {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.cad-motion-modes button[aria-pressed=true] {
+  background: #26391c;
+  border-color: #26391c;
+  color: #edf1e7;
+}
+
+.cad-motion :disabled {
+  opacity: .58;
+}
+
+.cad-motion :focus-visible {
+  outline: 3px solid #26391c;
+  outline-offset: 3px;
+}
+
+.cad-motion-status {
+  color: #435740;
+  font-size: 12px;
+  margin: 4px 0 10px;
+}
+
+.cad-motion-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr));
+  gap: 8px 14px;
+}
+
+.cad-motion-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 2px 8px;
+  padding: 8px 10px 4px;
+  min-width: 0;
+  border: 1px solid #bac4b0;
+  border-radius: 3px;
+  background: #f2f4ed;
+  font-size: 11px;
+}
+
+.cad-motion-item label {
+  font-weight: 600;
+}
+
+.cad-motion-value {
+  color: #435740;
+  font-variant-numeric: tabular-nums;
+}
+
+.cad-motion-item input {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  height: 28px;
+  margin: 0;
+  accent-color: #36522a;
+}
+
+.cad-motion-overlay {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  touch-action: none;
+  user-select: none;
+  cursor: ew-resize;
+  outline: 2px solid #789655;
+  outline-offset: -2px;
+}
+
+.cad-motion-overlay.is-dragging {
+  cursor: grabbing;
+}
+
+.cad-motion-overlay-note {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  max-width: calc(100% - 24px);
+  padding: 6px 10px;
+  background: #26391c;
+  color: #edf1e7;
+  border-radius: 3px;
+  font-size: 11px;
+  pointer-events: none;
+}
+
+.viewer-shell.is-expanded .cad-motion {
+  flex-shrink: 0;
+  max-height: 35dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+@media (min-width: 1050px) {
+  .viewer-shell.has-motion:not(.is-expanded) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 28%);
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+  }
+
+  .viewer-shell.has-motion:not(.is-expanded) > .viewer-bar,
+  .viewer-shell.has-motion:not(.is-expanded) > #viewer-error {
+    grid-column: 1 / -1;
+  }
+
+  .viewer-shell.has-motion:not(.is-expanded) > .cad-viewport {
+    grid-area: 2 / 1;
+  }
+
+  .viewer-shell.has-motion:not(.is-expanded) > .viewer-bottom {
+    grid-area: 3 / 1;
+  }
+
+  .viewer-shell.has-motion:not(.is-expanded) > .cad-motion {
+    grid-area: 2 / 2 / 4 / 3;
+    padding: 13px;
+    border-top: 0;
+    border-left: 1px solid #b3bda8;
+  }
+
+  .viewer-shell.has-motion:not(.is-expanded) .cad-motion-items {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .viewer-shell.has-motion:not(.is-expanded) > #viewer-error {
+    grid-row: 4;
+  }
+}
+
+@media (max-width: 760px) {
+  .cad-motion {
+    padding: 12px;
+  }
+
+  .cad-motion-toolbar {
+    gap: 8px;
+  }
+
+  .cad-motion-items {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 138px), 1fr));
+    gap: 6px;
+  }
+}

@@ -37,7 +37,7 @@ function expandModel(active,{restoreFocus=true}={}){
 }
 function keepViewerFocus(e){
   if(e.key!=='Tab'||!shell.classList.contains('is-expanded'))return;
-  const items=[...shell.querySelectorAll('button,a[href],model-viewer,[tabindex]:not([tabindex="-1"])')].filter(node=>!node.hidden&&!node.disabled&&node.getClientRects().length);
+  const items=[...shell.querySelectorAll('button,a[href],model-viewer,input[type=range],select,[tabindex]:not([tabindex="-1"])')].filter(node=>!node.hidden&&!node.disabled&&node.getClientRects().length);
   const first=items[0],last=items[items.length-1],focused=document.activeElement;
   if(!first){e.preventDefault();shell.focus();return}
   if(e.shiftKey&&(focused===first||focused===shell||!shell.contains(focused))){e.preventDefault();last.focus()}
@@ -47,34 +47,87 @@ function keepViewerFocus(e){
 fullscreenButton.addEventListener('click',()=>expandModel(!shell.classList.contains('is-expanded')));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&shell.classList.contains('is-expanded')){e.preventDefault();expandModel(false)}else keepViewerFocus(e)});
 const modelTabs=[...document.querySelectorAll('[data-cad]')];
-const cadSources={
-  drivetrain:{src:'assets/atcr1-chassis.glb',orbit:'140deg 65deg auto',name:'DRIVETRAIN / CHASSIS STUDY',alt:'Interactive ATCR 1 chassis and drivetrain CAD, including the base, wheel, battery and belt drive.',note:'Current chassis and drivetrain export. Arm and collection system integration are in development.',url:'https://cad.onshape.com/documents/6bc8b61fd5ccb2c86693b918/w/b849feea18db3ae0097c1a09/e/0ae495cec4dded4f92d2ce52',link:'Open drivetrain CAD in Onshape'},
-  arm:{src:'assets/atcr1-so-arm.glb',orbit:'40deg 65deg auto',name:'SO ARM / ASSEMBLY CAD',alt:'Interactive SO robotic arm, including articulated joints, servo housings, base and gripper, exported from the robot assembly.',note:'Standalone arm from Assembly 4. The CAD import is named “SO_ARM_100 Assembly”; the project’s selected hardware is SO-101. Robot integration is in development.',url:'https://cad.onshape.com/documents/6bc8b61fd5ccb2c86693b918/w/b849feea18db3ae0097c1a09/e/23c9b71182c3074b8e07babd',link:'Open arm assembly in Onshape'}
+const assemblyUrl = 'https://cad.onshape.com/documents/6bc8b61fd5ccb2c86693b918/w/b849feea18db3ae0097c1a09/e/a9fada5335aa5cd8261f3426';
+const cadSources = {
+  drivetrain: {
+    src: 'assets/atcr1-drivetrain-motion.glb?v=assembly5',
+    orbit: '140deg 65deg auto',
+    name: 'DRIVETRAIN / ASSEMBLY 5',
+    alt: 'ATCR 1 drivetrain from Onshape Assembly 5. Use the motion controls to turn the wheels.',
+    note: 'Chassis and drivetrain geometry from Assembly 5. Use the wheel control to turn the drive system.'
+  },
+  whole: {
+    src: 'assets/atcr1-full-motion.glb?v=assembly5',
+    orbit: '140deg 65deg auto',
+    name: 'FULL ROBOT / ASSEMBLY 5',
+    alt: 'Full ATCR 1 robot assembly, including the drivetrain, collection basket, and arm. Use the motion controls to turn the wheels and pose the arm.',
+    note: 'The full Assembly 5 export shows how the drivetrain, collection basket, and SO arm fit together.'
+  },
+  arm: {
+    src: 'assets/atcr1-arm-motion.glb?v=assembly5',
+    orbit: '40deg 65deg auto',
+    name: 'SO ARM / ASSEMBLY 5',
+    alt: 'SO arm from Onshape Assembly 5. Use the joint controls to turn the base, pose the links, and move the gripper.',
+    note: 'Standalone view of the arm subassembly. Assembly 5 names this CAD reference SO_ARM_100 Assembly. The selected project hardware is SO-101.'
+  }
 };
+let selectedModelKey = 'whole';
+let motionControls;
+const motionPanel = document.querySelector('#cad-motion');
+const motionViewport = document.querySelector('#cad-viewport');
+if (motionPanel && motionViewport && typeof window.LandexMotion?.mount === 'function') {
+  fetch('assets/cad-motion.json?v=assembly5')
+    .then(response => {
+      if (!response.ok) throw new Error('Motion controls are unavailable.');
+      return response.json();
+    })
+    .then(models => {
+      motionControls = window.LandexMotion.mount({
+        viewer: cadModel,
+        panel: motionPanel,
+        viewport: motionViewport,
+        models,
+        initialMode: selectedModelKey,
+        onDragMode: () => setRotation(false)
+      });
+    })
+    .catch(() => {
+      motionPanel.hidden = false;
+      motionPanel.textContent = 'Part controls are unavailable. Open Assembly 5 in Onshape to move the joints.';
+    });
+}
 let modelFailed=false,modelRetryCount=0;
 function requestModel(data){
-  const sameSource=(cadModel.getAttribute('src')||'').split('?')[0]===data.src;
+  const sameSource = (cadModel.getAttribute('src') || '').split('?')[0] === data.src.split('?')[0];
   if(!sameSource||modelFailed){
     const retry=sameSource&&modelFailed;modelFailed=false;
     shell.setAttribute('aria-busy','true');document.querySelector('.viewer-loading').classList.remove('hide');document.querySelector('#viewer-error').hidden=true;
-    cadModel.setAttribute('src',data.src+(retry?'?retry='+ ++modelRetryCount:''));
+    motionControls?.beginLoad();
+    cadModel.setAttribute('src', data.src + (retry ? '&retry=' + ++modelRetryCount : ''));
   }
 }
-function selectModel(tab){
-  if(shell.classList.contains('is-expanded'))expandModel(false,{restoreFocus:false});
-  const key=tab.dataset.cad,whole=key==='whole';
-  modelTabs.forEach(t=>{t.setAttribute('aria-selected',String(t===tab));t.tabIndex=t===tab?0:-1});
-  document.querySelector('#cad-module-panel').setAttribute('aria-labelledby',tab.id);
-  shell.hidden=whole;document.querySelector('#cad-model-notes').hidden=whole;document.querySelector('#whole-robot-coming').hidden=!whole;document.querySelector('#cad-source-link').hidden=whole;
+function selectModel(tab) {
+  if (shell.classList.contains('is-expanded')) expandModel(false, {restoreFocus: false});
+  selectedModelKey = tab.dataset.cad;
+  const data = cadSources[selectedModelKey];
+  for (const modelTab of modelTabs) {
+    modelTab.setAttribute('aria-selected', String(modelTab === tab));
+    modelTab.tabIndex = modelTab === tab ? 0 : -1;
+  }
+  document.querySelector('#cad-module-panel').setAttribute('aria-labelledby', tab.id);
   setRotation(false);
-  if(whole)return;
-  const data=cadSources[key];
+  motionControls?.setMode(selectedModelKey);
   requestModel(data);
-  cadModel.setAttribute('alt',data.alt);cadModel.setAttribute('camera-orbit',data.orbit);
-  document.querySelector('#cad-model-name').textContent=data.name;document.querySelector('#cad-snapshot-note').textContent=data.note;
-  const link=document.querySelector('#cad-source-link');link.href=data.url;link.replaceChildren(document.createTextNode(data.link+' '));const arrow=document.createElement('span');arrow.textContent='↗';link.append(arrow);
-  document.querySelector('#cad-download').href=data.src;document.querySelector('#viewer-error').hidden=true;
-  document.querySelectorAll('[data-orbit]').forEach((button,i)=>{if(i===0)button.dataset.orbit=data.orbit;button.setAttribute('aria-pressed',String(i===0))});
+  cadModel.setAttribute('alt', data.alt);
+  cadModel.setAttribute('camera-orbit', data.orbit);
+  document.querySelector('#cad-model-name').textContent = data.name;
+  document.querySelector('#cad-snapshot-note').textContent = data.note;
+  document.querySelector('#cad-source-link').href = assemblyUrl;
+  document.querySelector('#cad-download').href = data.src;
+  document.querySelectorAll('[data-orbit]').forEach((button, i) => {
+    if (i === 0) button.dataset.orbit = data.orbit;
+    button.setAttribute('aria-pressed', String(i === 0));
+  });
 }
 modelTabs.forEach((tab,i)=>{tab.addEventListener('click',()=>selectModel(tab));tab.addEventListener('keydown',e=>{let next;if(e.key==='ArrowRight')next=(i+1)%modelTabs.length;if(e.key==='ArrowLeft')next=(i+modelTabs.length-1)%modelTabs.length;if(e.key==='Home')next=0;if(e.key==='End')next=modelTabs.length-1;if(next!==undefined){e.preventDefault();modelTabs[next].focus();selectModel(modelTabs[next])}})});
 cadModel.addEventListener('error',()=>{modelFailed=true;shell.setAttribute('aria-busy','false');document.querySelector('#viewer-error').hidden=false;document.querySelector('.viewer-loading').classList.add('hide')});

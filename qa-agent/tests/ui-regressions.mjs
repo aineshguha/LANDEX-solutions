@@ -92,7 +92,7 @@ function createHarness({reducedMotion=false}={}) {
     '.menu-toggle', '#navigation', '#cad-model', '#hero-model',
     '#rotate-toggle', '#rotation-label', '#fullscreen-toggle',
     '#viewer-shell', '#cad-module-panel', '#cad-model-notes',
-    '#whole-robot-coming', '#cad-source-link', '.viewer-loading',
+    '#cad-source-link', '.viewer-loading',
     '#cad-model-name', '#cad-snapshot-note', '#cad-download',
     '#viewer-error', '#cad-retry', '.model-loading', 'header', 'main', 'footer',
   ];
@@ -103,10 +103,9 @@ function createHarness({reducedMotion=false}={}) {
   nav.append(navLink);
   nav.focusableChildren = [navLink];
   menu.setAttribute('aria-expanded', 'false');
-  nodes['#cad-model'].attrs.src = 'assets/atcr1-chassis.glb';
+  nodes['#cad-model'].attrs.src = 'assets/atcr1-full-motion.glb?v=assembly5';
   nodes['#cad-model'].autoRotate = true;
   nodes['#viewer-error'].hidden = true;
-  nodes['#whole-robot-coming'].hidden = true;
 
   const modelTabs = ['drivetrain', 'arm', 'whole'].map(key => {
     const tab = new Element();
@@ -176,7 +175,7 @@ test('a failed current CAD model keeps its fallback or starts an actual retry on
   model.emit('error', { detail: { type: 'loadfailure' } });
   assert.equal(nodes['#viewer-error'].hidden, false, 'fixture must begin with visible error fallback');
   const previousSource = model.getAttribute('src');
-  modelTabs[0].emit('click');
+  modelTabs[2].emit('click');
   const fallbackVisible = !nodes['#viewer-error'].hidden;
   const retryInProgress = model.getAttribute('src') !== previousSource
     && !nodes['.viewer-loading'].classList.contains('hide');
@@ -184,15 +183,15 @@ test('a failed current CAD model keeps its fallback or starts an actual retry on
     'same-source reselection must retain recovery links or retry with loading feedback');
 });
 
-test('switching an expanded viewer to Whole Robot restores scrolling and clears expanded state', () => {
-  const { nodes, document, modelTabs, shell } = createHarness();
+test('switching an expanded viewer to Full Robot restores scrolling and requests the full assembly', () => {
+  const { nodes, document, modelTabs, shell, model } = createHarness();
   nodes['#fullscreen-toggle'].emit('click');
   assert.equal(shell.classList.contains('is-expanded'), true, 'fixture must begin expanded');
   modelTabs[2].emit('click');
-  assert.equal(nodes['#whole-robot-coming'].hidden, false, 'Whole Robot placeholder should be visible');
-  assert.equal(shell.hidden, true, 'CAD viewer should be hidden on Whole Robot');
-  assert.notEqual(document.body.style.overflow, 'hidden', 'hidden viewer must not leave body scroll-locked');
-  assert.equal(shell.classList.contains('is-expanded'), false, 'hidden viewer must not retain expanded state');
+  assert.equal(model.getAttribute('src').split('?')[0], 'assets/atcr1-full-motion.glb');
+  assert.equal(shell.hidden, false, 'Full Robot remains available in the inline viewer');
+  assert.notEqual(document.body.style.overflow, 'hidden', 'switching models must restore page scrolling');
+  assert.equal(shell.classList.contains('is-expanded'), false, 'a new system must not retain expanded state');
 });
 
 test('Escape from a navigation link restores keyboard focus to the responsive menu trigger', () => {

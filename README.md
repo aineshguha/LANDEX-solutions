@@ -6,9 +6,9 @@ Static GPT Sites website. Open dist/index.html through a local web server; no bu
 - Video: replace .film-placeholder with the final accessible video player.
 - Portraits: replace each .portrait-placeholder with a team photo and descriptive alt text.
 - Brief: replace .brief-coming with a link to the final PDF in dist/assets/.
-- CAD: replace dist/assets/atcr1-chassis.glb with a new Onshape GLB export, keeping the filename or updating both model-viewer src attributes.
+- CAD: export Assembly 5 as a GLB for the neutral geometry and as URDF for its joint frames. Regenerate the three viewer assets with the CAD builder below.
 
-The viewer is an exported snapshot, not a live sync to Onshape. Export GLB with Y up, medium resolution, hidden instances excluded, and individual part exports disabled. The original Onshape link remains in the final section.
+The viewer uses a local assembly export. For the neutral reference, export the complete assembly as GLB at Medium resolution with Y up. Deselect hidden instances and separate files. Export the same assembly as URDF, then extract the archive.
 
 ## Assets
 - Robot geometry: user's Onshape document, element 2027 Robot, exported 10 November 2026. Chassis only; no fabricated arm or basket geometry.
@@ -21,7 +21,15 @@ The viewer is an exported snapshot, not a live sync to Onshape. Export GLB with 
 Run node --check dist/app.js and serve dist using python3 -m http.server 4173 --directory dist.
 
 ## CAD systems
-The final section has Drivetrain, SO Arm, and Whole Robot tabs. The SO Arm model is exported from Assembly 4, element 23c9b71182c3074b8e07babd, with original subassembly name SO_ARM_100 Assembly. It is shown as the actual CAD reference; selected physical project hardware is SO-101. The Whole Robot tab is deliberately a coming-soon view.
+The CAD section has Drivetrain, Full Robot, and SO Arm tabs based on Onshape Assembly 5. Wheels and the six arm joints can be posed with controls below the model. To drag a part, select it and activate **Drag selected part**. Choose **Orbit** to return to camera movement. **Reset pose** restores the assembly export pose.
+
+Regenerate the web assets from matching exports:
+
+```sh
+python3 scripts/build-cad-models.py assembly.glb path/to/assembly.urdf dist/assets
+```
+
+The arm controls use the assembly's revolute joint axes and pivots. The website uses demonstration angle ranges and a grouped wheel control. The Onshape link opens the editable source assembly. The CAD reference retains the SO_ARM_100 name, and the selected project hardware is SO-101.
 
 ## Materials & pricing
 Edit the #pricing section of dist/index.html. All unknown purchase costs and quantities are deliberately TBD. Keep recorded purchase costs distinct from retail estimates; keep development equipment distinct from onboard robot materials. Category filtering is in pricing.js and responsive presentation in pricing.css.

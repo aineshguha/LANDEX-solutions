@@ -1,0 +1,148 @@
+{
+  "whole": [
+    {
+      "clip": "drivetrain-wheels",
+      "label": "Wheel rotation",
+      "min": -180,
+      "max": 180,
+      "initial": 0,
+      "duration": 1,
+      "step": 1,
+      "unit": "°"
+    },
+    {
+      "clip": "arm-base",
+      "label": "Base rotation",
+      "min": -38,
+      "max": 38,
+      "initial": 0,
+      "duration": 1,
+      "step": 1,
+      "unit": "°"
+    },
+    {
+      "clip": "arm-shoulder",
+      "label": "Shoulder",
+      "min": -35,
+      "max": 35,
+      "initial": 0,
+      "duration": 1,
+      "step": 1,
+      "unit": "°"
+    },
+    {
+      "clip": "arm-elbow",
+      "label": "Elbow",
+      "min": -30,
+      "max": 30,
+      "initial": 0,
+      "duration": 1,
+      "step": 1,
+      "unit": "°"
+    },
+    {
+      "clip": "arm-wrist-pitch",
+      "label": "Wrist pitch",
+      "min": -32,
+      "max": 32,
+      "initial": 0,
+      "duration": 1,
+      "step": 1,
+      "unit": "°"
+    },
+    {
+      "clip": "arm-wrist-roll",
+      "label": "Wrist roll",
+      "min": -60,
+      "max": 60,
+      "initial": 0,
+      "duration": 1,
+      "step": 1,
+      "unit": "°"
+    },
+    {
+      "clip": "arm-gripper",
+      "label": "Gripper",
+      "min": -18,
+      "max": 18,
+      "initial": 0,
+      "duration": 1,
+      "step": 1,
+      "unit": "°"
+    }
+  ],
+  "drivetrain": [
+    {
+      "clip": "drivetrain-wheels",
+      "label": "Wheel rotation",
+      "min": -180,
+      "max": 180,
+      "initial": 0,
+      "duration": 1,
+      "step": 1,
+      "unit": "°"
+    }
+  ],
+  "arm": [
+    {
+      "clip": "arm-base",
+      "label": "Base rotation",
+      "min": -38,
+      "max": 38,
+      "initial": 0,
+      "duration": 1,
+      "step": 1,
+      "unit": "°"
+    },
+    {
+      "clip": "arm-shoulder",
+      "label": "Shoulder",
+      "min": -35,
+      "max": 35,
+      "initial": 0,
+      "duration": 1,
+      "step": 1,
+      "unit": "°"
+    },
+    {
+      "clip": "arm-elbow",
+      "label": "Elbow",
+      "min": -30,
+      "max": 30,
+      "initial": 0,
+      "duration": 1,
+      "step": 1,
+      "unit": "°"
+    },
+    {
+      "clip": "arm-wrist-pitch",
+      "label": "Wrist pitch",
+      "min": -32,
+      "max": 32,
+      "initial": 0,
+      "duration": 1,
+      "step": 1,
+      "unit": "°"
+    },
+    {
+      "clip": "arm-wrist-roll",
+      "label": "Wrist roll",
+      "min": -60,
+      "max": 60,
+      "initial": 0,
+      "duration": 1,
+      "step": 1,
+      "unit": "°"
+    },
+    {
+      "clip": "arm-gripper",
+      "label": "Gripper",
+      "min": -18,
+      "max": 18,
+      "initial": 0,
+      "duration": 1,
+      "step": 1,
+      "unit": "°"
+    }
+  ]
+}
