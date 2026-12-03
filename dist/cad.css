@@ -1,7 +1,62 @@
-.cad-modules{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:0 0 24px}.cad-modules button{text-align:left;background:#1c251a;border:1px solid #3b4a31;padding:21px 24px;color:#aab89c;position:relative}.cad-modules button:hover{background:#28351f}.cad-modules button[aria-selected=true]{background:#c4f36a;color:#1c2815;border-color:#c4f36a}.cad-modules button>span{display:block;font-size:8px;letter-spacing:.12em;font-weight:600}.cad-modules strong{display:block;font:700 38px/1 Barlow,Impact,sans-serif;margin:14px 0 13px}.cad-modules small{display:flex;justify-content:space-between;align-items:center;font-size:9px}.cad-modules i{font-size:22px;font-style:normal;line-height:1}.cad-notes .snapshot-description{display:inline;font-size:9px;letter-spacing:0;color:#8f9c84;font-weight:400}#whole-robot-coming[hidden],#viewer-shell[hidden],#cad-model-notes[hidden],#cad-source-link[hidden]{display:none}.whole-robot-coming{border:1px solid #445738;background:radial-gradient(ellipse at 80% 50%,#2b3b20,#1b2418 70%);min-height:445px;padding:60px 7%;display:flex;flex-direction:column;justify-content:center}.whole-robot-coming>.eyebrow{color:#c4f36a;font-size:9px}.whole-robot-coming h3{font:700 62px/.98 Barlow,Impact,sans-serif;margin:23px 0}.whole-robot-coming>p{font-size:12px;line-height:1.9;color:#acb99e;max-width:460px}.whole-systems{display:flex;gap:20px;align-items:center;margin-top:34px;font-size:10px;letter-spacing:.08em;color:#b9c9a9}.whole-systems b{font-size:20px;color:#c4f36a;font-weight:400}
-@media(max-width:1050px){.header nav{gap:15px}.cad-modules button{padding:18px}.cad-modules strong{font-size:33px}}
-@media(min-width:761px) and (max-width:950px){.header{height:72px;padding:0 5%}.menu-toggle{display:flex;flex-direction:column;gap:6px;border:1px solid #48573e;background:none;padding:11px;width:42px;height:38px;justify-content:center}.menu-toggle span{display:block;height:1px;width:18px;background:var(--lime)}.header nav{display:none;position:absolute;top:72px;left:0;right:0;background:#1c251a;padding:23px 5% 30px;flex-direction:column;align-items:stretch;font-size:14px;gap:0;border-bottom:1px solid #536247}.header nav.is-open{display:flex}.header nav>a{padding:13px 0;border-bottom:1px solid #3e4b35}.header nav .nav-cad{padding:13px;margin-top:13px}}
-@media(max-width:760px){.cad-modules{gap:8px;margin-bottom:16px}.cad-modules button{padding:13px 10px}.cad-modules button>span{font-size:6px;letter-spacing:.04em;min-height:20px;line-height:1.5}.cad-modules strong{font-size:23px;margin:10px 0;line-height:1}.cad-modules small{font-size:7px;gap:5px}.cad-modules i{font-size:17px}.whole-robot-coming{min-height:390px;padding:35px 7%}.whole-robot-coming h3{font-size:43px}.whole-robot-coming>.eyebrow{font-size:7px}.whole-robot-coming>p{font-size:11px}.whole-systems{gap:9px;font-size:7px;letter-spacing:.01em}.whole-systems b{font-size:18px}}
-@media(max-width:380px){.cad-modules strong{font-size:20px}.cad-modules small{font-size:6px}.cad-modules button{padding:12px 8px}}
-.story :is(a,button,[tabindex]):focus-visible,.future :is(a,button,[tabindex]):focus-visible,.brief :is(a,button,[tabindex]):focus-visible,.viewer-shell :is(a,button,[tabindex]):focus-visible{outline-color:#24341a}.viewer-shell[aria-busy=true] .viewer-loading{display:block}
-#cad-retry{border:1px solid #536b3d;background:#26391c;color:#ecf5e1;padding:7px 12px;margin-left:10px;font-size:11px}#viewer-error:focus-visible{outline:3px solid #24341a;outline-offset:-5px}
+/* Explore section: CAD system tabs and the 3D viewer frame.
+   Motion controls inside the viewer: cad-motion.css. */
+
+.cad-modules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+.cad-modules button { padding: 16px 20px; text-align: left; border: 1.5px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); transition: border-color .15s, background .15s; }
+.cad-modules button:hover { border-color: var(--green); }
+.cad-modules button > span { display: block; font-size: 14px; font-weight: 600; color: var(--muted); }
+.cad-modules strong { display: block; margin-top: 2px; font: 700 30px/1.1 var(--display); letter-spacing: .01em; text-transform: uppercase; color: var(--ink); }
+.cad-modules button[aria-selected=true] { background: var(--green-dark); border-color: var(--green-dark); }
+.cad-modules button[aria-selected=true] > span { color: var(--lime); }
+.cad-modules button[aria-selected=true] strong { color: #fff; }
+
+.viewer-shell { position: relative; border: 1px solid #cfdcc1; border-radius: var(--radius); background: var(--surface); color: var(--text); box-shadow: var(--shadow); overflow: hidden; }
+.viewer-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; min-height: 58px; padding: 10px 20px; border-bottom: 1px solid var(--line); }
+.viewer-bar > span { display: flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 600; letter-spacing: .05em; color: var(--ink); }
+.viewer-bar i { width: 8px; height: 8px; border-radius: 50%; background: #5fa52b; display: inline-block; }
+.viewer-bar > div { display: flex; gap: 8px; }
+.viewer-bar button { min-height: 38px; padding: 6px 14px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 14px; font-weight: 600; }
+.viewer-bar button:hover { border-color: var(--green); color: var(--green); }
+.viewer-bar button[aria-pressed=true] { background: var(--lime-soft); border-color: #a9dc45; }
+
+#cad-model { width: 100%; height: 540px; background: radial-gradient(ellipse at 50% 45%, #fafcf7 0%, #e1ead4 70%, #d3dfc5 100%); --poster-color: transparent; }
+.viewer-loading { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px; background: var(--lime); color: var(--ink); font-size: 15px; font-weight: 600; text-align: center; }
+.viewer-loading.hide { display: none; }
+.viewer-shell[aria-busy=true] .viewer-loading { display: block; }
+
+.viewer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 20px; border-top: 1px solid var(--line); }
+.viewer-bottom > span { font-size: 14px; color: var(--muted); }
+.view-presets { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--bg-soft); }
+.view-presets button { min-height: 36px; padding: 6px 15px; border: 0; border-radius: 999px; background: none; font-size: 14px; font-weight: 600; color: var(--text); }
+.view-presets button:hover { color: var(--green); }
+.view-presets button[aria-pressed=true] { background: var(--green-dark); color: #fff; }
+
+#viewer-error { padding: 18px 20px; background: #fff4d6; border-top: 1px solid #ecd28a; font-size: 16px; color: #4a3b0a; }
+#viewer-error a { text-decoration: underline; font-weight: 600; }
+#cad-retry { margin-left: 10px; padding: 8px 16px; border: 0; border-radius: 999px; background: var(--green-dark); color: #fff; font-size: 15px; font-weight: 600; }
+
+.cad-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 20px; font-size: 15px; line-height: 1.6; color: var(--muted); }
+.cad-notes strong { font-weight: 600; color: var(--ink); }
+
+/* Expanded ("full screen") viewer */
+.viewer-shell.is-expanded { position: fixed; inset: 0; z-index: 100; width: 100%; height: 100dvh; display: flex; flex-direction: column; border: 0; border-radius: 0; }
+.viewer-shell.is-expanded #cad-model { height: auto; min-height: 0; flex: 1; }
+.viewer-shell.is-expanded .viewer-bottom { margin-top: auto; }
+
+@media (max-width: 760px) {
+  .cad-modules { gap: 8px; }
+  .cad-modules button { padding: 12px; }
+  .cad-modules button > span { display: none; }
+  .cad-modules strong { font-size: 22px; margin-top: 0; }
+  .viewer-bar { padding: 10px 14px; }
+  .viewer-bar #fullscreen-toggle span { display: none; }
+  #cad-model { height: 360px; }
+  .viewer-bottom { flex-direction: column-reverse; padding: 12px; gap: 10px; }
+  .view-presets button { padding: 6px 13px; }
+  .cad-notes { grid-template-columns: 1fr; gap: 10px; }
+}
+
+@media (max-width: 380px) {
+  .cad-modules strong { font-size: 19px; }
+  .view-presets button { padding: 6px 10px; }
+}
