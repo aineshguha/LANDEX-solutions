@@ -1,0 +1,4 @@
+ultralytics==8.4.230
+opencv-python==4.11.0.86
+Pillow>=10,<13
+PyYAML>=6,<7

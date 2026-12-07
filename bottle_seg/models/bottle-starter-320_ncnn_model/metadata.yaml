@@ -1,0 +1,19 @@
+description: Ultralytics YOLO26n-seg model trained on bottle_seg/data/click_plus_taco/data.yaml
+author: Ultralytics
+date: "2026-12-07T14:46:41.043748-05:00"
+version: "8.4.230"
+license: AGPL-3.0 License (https://ultralytics.com/license)
+docs: https://docs.ultralytics.com
+stride: 32
+task: segment
+head: Segment26
+batch: 1
+imgsz:
+- 320
+- 320
+names:
+  0: plastic_water_bottle
+args:
+  quantize: 16
+channels: 3
+end2end: false
