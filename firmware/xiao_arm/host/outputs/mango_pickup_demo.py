@@ -841,6 +841,12 @@ def main():
             raise RuntimeError("Calibration changed since this route was taught. Teach it again.")
         start, taught_steps = build_route(saved["poses"], calibration, coordinated=args.smooth or args.direct)
         steps = tighten_grip(start, taught_steps, calibration, args.grip_extra)
+        phase, marked, indices, goal = steps[-1]
+        if phase == "park":
+            goal = goal.copy()
+            goal[5] = next(step[3][5] for step in taught_steps if step[0] == "grasp")
+            indices = sorted(set(indices) | {5})
+            steps = [*steps[:-1], (phase, marked, indices, goal)]
         print("Start ticks:", start.tolist())
         print(f"Extra grip: {args.grip_extra} ticks.")
         caps = "510 ticks/s for shoulder/elbow and 950 ticks/s for other travel joints" if args.smooth or args.direct else "2x for shoulder/elbow and 4x otherwise"
@@ -891,3 +897,4 @@ if __name__ == "__main__":
         main()
     except (OSError, ValueError, KeyError, RuntimeError) as error:
         raise SystemExit(f"Stopped: {error}") from None
+
