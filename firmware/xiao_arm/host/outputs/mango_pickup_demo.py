@@ -843,8 +843,15 @@ def main():
         steps = tighten_grip(start, taught_steps, calibration, args.grip_extra)
         phase, marked, indices, goal = steps[-1]
         if phase == "park":
+            grasp_index = next(i for i, step in enumerate(taught_steps) if step[0] == "grasp")
+            open_pose = taught_steps[grasp_index - 1][3] if grasp_index else start
+            close_tick = taught_steps[grasp_index][3][5]
+            open_tick = open_pose[5]
+            if close_tick == open_tick:
+                raise RuntimeError("The taught grasp does not establish a closing direction.")
+            close_limit = "range_min" if close_tick < open_tick else "range_max"
             goal = goal.copy()
-            goal[5] = next(step[3][5] for step in taught_steps if step[0] == "grasp")
+            goal[5] = calibration["gripper"][close_limit]
             indices = sorted(set(indices) | {5})
             steps = [*steps[:-1], (phase, marked, indices, goal)]
         print("Start ticks:", start.tolist())
