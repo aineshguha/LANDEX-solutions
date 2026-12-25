@@ -1,0 +1,23 @@
+name: Dataset checker
+on:
+  push:
+    paths: ['packages/landex-dataset-check/**', '.github/workflows/dataset-check.yml']
+  pull_request:
+    paths: ['packages/landex-dataset-check/**', '.github/workflows/dataset-check.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.10', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '${{ matrix.python }}'
+      - run: python -m pip install ./packages/landex-dataset-check build twine
+      - run: python -m unittest discover -s packages/landex-dataset-check/tests
+      - run: python -m build packages/landex-dataset-check
+      - run: python -m twine check packages/landex-dataset-check/dist/*
