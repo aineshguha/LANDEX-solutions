@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "landex-dataset-check"
+version = "0.1.0"
+description = "Dependency-free COCO polygon and capture-group split checks"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Ainesh Guha"}]
+keywords = ["coco", "dataset", "segmentation", "robotics", "validation"]
+
+[project.scripts]
+landex-dataset-check = "landex_dataset_check:main"
+
+[project.urls]
+Repository = "https://github.com/aineshguha/LANDEX-solutions"
+
+[tool.setuptools.packages.find]
+where = ["src"]
